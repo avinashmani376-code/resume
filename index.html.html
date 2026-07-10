@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avinash Thutta - Premium Engineering Resume</title>
+  <!-- Google Fonts: Space Grotesk for Headings, Inter for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- CSS RESET & PRINT SETUP --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Target perfect A4 pages on print */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 20mm;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+      }
+      .page {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    /* Screen view adjustments for crisp presentation */
+    @media screen {
+      body {
+        background-color: #F3F4F6;
+        padding: 40px 0;
+      }
+      .page {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin-bottom: 40px;
+      }
+    }
+
+    /* --- TYPOGRAPHY & REUSABLE STYLES --- */
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    p, li, span {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #555555;
+    }
+
+    strong {
+      color: #111111;
+      font-weight: 600;
+    }
+
+    a {
+      color: #F97316;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #111111;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #E8E8E8;
+      margin-bottom: 12px;
+    }
+
+    .list-unstyled {
+      list-style: none;
+    }
+
+    .bullet-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 5px;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #F97316;
+      font-weight: bold;
+    }
+
+    /* --- PAGE 1 LAYOUT --- */
+    .p1-container {
+      display: flex;
+      height: 100%;
+      gap: 30px;
+    }
+
+    .p1-left-col {
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .p1-right-col {
+      width: 65%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Profile Block */
+    .profile-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 5px;
+    }
+
+    .avatar-placeholder {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid #E8E8E8;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      color: #111111;
+      margin-bottom: 16px;
+    }
+
+    .header-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      color: #F97316;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Contact Block Item */
+    .contact-item {
+      margin-bottom: 8px;
+    }
+    .contact-item .label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999999;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .contact-item span, .contact-item a {
+      font-size: 11px;
+    }
+
+    /* Education & Skill Entry Blocks */
+    .edu-entry {
+      margin-bottom: 12px;
+    }
+    .edu-degree {
+      font-size: 11px;
+      font-weight: 600;
+      color: #111111;
+    }
+    .edu-inst {
+      font-size: 11px;
+      color: #555555;
+      margin-bottom: 4px;
+    }
+
+    .skill-cat {
+      margin-bottom: 8px;
+    }
+    .skill-cat-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #111111;
+      margin-bottom: 2px;
+    }
+    .skill-tags {
+      font-size: 11px;
+      color: #555555;
+      line-height: 1.4;
+    }
+
+    /* --- PAGE 2 LAYOUT --- */
+    .p2-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .p2-header {
+      margin-bottom: 20px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px 6px;
+      border-radius: 2px;
+      margin-left: 8px;
+    }
+    .badge-completed { background-color: #E6F4EA; color: #137333; }
+    .badge-prototype { background-color: #FEF3C7; color: #D97706; }
+    .badge-architecture { background-color: #E8F0FE; color: #1A73E8; }
+    .badge-research { background-color: #F3E8FF; color: #7C3AED; }
+
+    /* Project Layout Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+      margin-bottom: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: #555555;
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    .project-meta {
+      font-size: 10px;
+      margin-bottom: 3px;
+      color: #555555;
+    }
+
+    /* Timeline Workflow */
+    .workflow-timeline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #FAFAFA;
+      border: 1px solid #E8E8E8;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .workflow-step {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #111111;
+    }
+
+    .workflow-arrow {
+      color: #F97316;
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    /* Bottom blocks layout on Page 2 */
+    .p2-bottom-sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: auto; /* Push footer down if extra space */
+    }
+
+    /* Mini Footer on Page 2 */
+    .p2-footer {
+      border-top: 1px solid #E8E8E8;
+      padding-top: 12px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .p2-footer-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .p2-footer-meta {
+      font-size: 10px;
+      color: #777777;
+    }
+    .p2-footer-meta span {
+      margin-left: 12px;
+      font-size: 10px;
+      color: #777777;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1                                                    -->
+  <!-- ========================================================= -->
+  <div class="page" id="page-1">
+    <div class="p1-container">
+      
+      <!-- LEFT COLUMN (35%) -->
+      <div class="p1-left-col">
+        
+        <!-- Profile Block -->
+        <div class="profile-block">
+          <div class="avatar-placeholder">AT</div>
+          <h1 class="header-name">AVINASH THUTTA</h1>
+          <div class="header-subtitle">AI Student | Product Builder | Full Stack & Embedded Systems Learner</div>
+        </div>
+
+        <!-- Contact Section -->
+        <div>
+          <div class="section-title">Contact</div>
+          <div class="contact-item">
+            <span class="label">Email</span>
+            <span><a href="mailto:avinashmani376@gmail.com">avinashmani376@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Phone</span>
+            <span>+91 9533318999</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">GitHub</span>
+            <span><a href="https://github.com/avinashmani376-code" target="_blank">github.com/avinashmani376-code</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="label">LinkedIn</span>
+            <span>—</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Portfolio</span>
+            <span>—</span>
+          </div>
+        </div>
+
+        <!-- Education Section -->
+        <div>
+          <div class="section-title">Education</div>
+          
+          <div class="edu-entry">
+            <div class="edu-degree">Bachelor of Science (Artificial Intelligence)</div>
+            <div class="edu-inst">Ideal College of Arts and Sciences</div>
+            <ul class="bullet-list">
+              <li>4th Semester Completed</li>
+              <li>Academic Progress: Approximately 70%</li>
+              <li>Short Internship Completed</li>
+              <li>No Backlogs</li>
+            </ul>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-degree">Intermediate</div>
+            <div class="edu-inst">Narayana Junior College, Kakinada</div>
+            <ul class="bullet-list">
+              <li>76%</li>
+            </ul>
+          </div>
+
+          <div class="edu-entry" style="margin-bottom: 0;">
+            <div class="edu-degree">SSC</div>
+            <div class="edu-inst">Z.P.P.H School, Indrapalem, Kakinada</div>
+            <ul class="bullet-list">
+              <li>60%</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Languages Section -->
+        <div>
+          <div class="section-title">Languages</div>
+          <ul class="bullet-list">
+            <li><strong>Telugu</strong> — Native Proficiency</li>
+            <li><strong>English</strong> — Professional Working Proficiency</li>
+          </ul>
+        </div>
+
+        <!-- Technical Interests Section -->
+        <div>
+          <div class="section-title">Technical Interests</div>
+          <p style="line-height: 1.6; color: #555555;">
+            Artificial Intelligence, Computer Vision, Backend Engineering, Full Stack Development, Embedded Systems, Internet of Things, Cloud Technologies, Software Architecture, Product Development, Automation
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (65%) -->
+      <div class="p1-right-col">
+        
+        <!-- Professional Summary Section -->
+        <div>
+          <div class="section-title">Professional Summary</div>
+          <p style="font-size: 12px; font-weight: 500; color: #111111; margin-bottom: 8px; line-height: 1.4;">
+            Building Practical AI Products Through Continuous Learning, Engineering, and Real-World Problem Solving.
+          </p>
+          <p style="margin-bottom: 8px; text-align: justify;">
+            I am currently pursuing a Bachelor's degree in Artificial Intelligence at Ideal College of Arts and Sciences. I enjoy designing and building practical AI-powered solutions by combining Software Engineering, Embedded Systems, Computer Vision, Cloud Technologies, and IoT.
+          </p>
+          <p style="text-align: justify;">
+            I primarily learn through research, architecture, prototyping, implementation, and continuous improvement. My goal is to build complete products that solve real-world problems while continuously expanding my engineering skills.
+          </p>
+        </div>
+
+        <!-- Technical Skills Section -->
+        <div>
+          <div class="section-title">Technical Skills</div>
+          
+          <div class="skill-cat">
+            <div class="skill-cat-title">Programming</div>
+            <div class="skill-tags">Python, JavaScript, TypeScript, HTML, CSS</div>
+          </div>
+
+          <div class="skill-cat">
+            <div class="skill-cat-title">Backend</div>
+            <div class="skill-tags">Flask</div>
+          </div>
+
+          <div class="skill-cat">
+            <div class="skill-cat-title">Frontend</div>
+            <div class="skill-tags">React, Tailwind CSS</div>
+          </div>
+
+          <div class="skill-cat">
+            <div class="skill-cat-title">Database</div>
+            <div class="skill-tags">SQLite, Firebase</div>
+          </div>
+
+          <div class="skill-cat">
+            <div class="skill-cat-title">AI & Computer Vision</div>
+            <div class="skill-tags">OpenCV, InsightFace, ONNX Runtime</div>
+          </div>
+
+          <div class="skill-cat">
+            <div class="skill-cat-title">Embedded Systems</div>
+            <div class="skill-tags">ESP32, Arduino</div>
+          </div>
+
+          <div class="skill-cat" style="margin-bottom: 0;">
+            <div class="skill-cat-title">Tools</div>
+            <div class="skill-tags">Git, GitHub, Render, Vercel</div>
+          </div>
+        </div>
+
+        <!-- Strengths Section -->
+        <div>
+          <div class="section-title">Strengths</div>
+          <ul class="bullet-list">
+            <li>Systems Thinking</li>
+            <li>Product-Oriented Mindset</li>
+            <li>Self-Driven Learner</li>
+            <li>Strong Research Ability</li>
+            <li>Hands-on Problem Solver</li>
+            <li>Continuous Improvement Mindset</li>
+          </ul>
+        </div>
+
+        <!-- Weaknesses Section -->
+        <div>
+          <div class="section-title">Weaknesses</div>
+          <ul class="bullet-list">
+            <li>Perfection Before Completion</li>
+            <li>Can Spend Excess Time on Research</li>
+            <li>Takes On Multiple Projects Simultaneously</li>
+            <li>Limited Industry Exposure</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2                                                    -->
+  <!-- ========================================================= -->
+  <div class="page" id="page-2">
+    <div class="p2-container">
+      
+      <!-- Engineering Projects Header -->
+      <div class="p2-header">
+        <div class="section-title">Engineering Projects</div>
+      </div>
+
+      <!-- Projects Two-Column Grid Grid -->
+      <div class="projects-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">College AI Assistant</span>
+            <span class="badge badge-completed">Completed</span>
+          </div>
+          <p class="project-desc">Developed an AI-powered college assistant that provides institution-related information through a structured backend and knowledge base. Successfully deployed the application on Render while gaining hands-on experience in backend development and deployment.</p>
+          <div class="project-meta"><strong>Tools:</strong> Python, Flask, HTML, CSS, JavaScript, Render, Git, GitHub</div>
+          <div class="project-meta"><strong>Link:</strong> <a href="https://ai-assitent-lijk.onrender.com" target="_blank">ai-assitent-lijk.onrender.com</a></div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">Robot Backend</span>
+            <span class="badge badge-completed">Completed</span>
+          </div>
+          <p class="project-desc">Designed and implemented the backend architecture for an AI-powered robot by integrating face recognition workflows, visitor identification, voice interaction, and communication between software and hardware components.</p>
+          <div class="project-meta"><strong>Tools:</strong> Python, Flask, SQLite, OpenCV, InsightFace, ONNX Runtime, Requests, pyttsx3, Git, GitHub</div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" style="grid-column: span 2;">
+          <div class="project-header">
+            <span class="project-title">PunchX – Smart Punching Bag</span>
+            <span class="badge badge-prototype">Prototype</span>
+          </div>
+          <p class="project-desc" style="margin-bottom: 4px;">Designed and prototyped an AI and IoT-based smart punching machine that combines embedded systems, cloud connectivity, digital payments, and punch performance analysis into a single intelligent platform.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px;">
+            <div>
+              <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #111111; margin-bottom: 2px;">Current Stage</div>
+              <ul class="bullet-list" style="font-size: 10px;">
+                <li>Prototype Completed & Blink Testing Completed</li>
+                <li>Product Design Completed</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-size: 9px; font-weight: 700; text-transform: uppercase; color: #111111; margin-bottom: 2px;">Currently Developing</div>
+              <ul class="bullet-list" style="font-size: 10px;">
+                <li>3D & Mechanical Design, Embedded Integration</li>
+                <li>Cloud Connectivity & AI Punch Analysis</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-meta"><strong>Tools:</strong> ESP32, Arduino IDE, Firebase Firestore, Firebase Authentication, Python, Flask, HTML, CSS, JavaScript, HX711, Load Cell, Ultrasonic Sensor, QR Payment Integration, Git, GitHub</div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">QR Shield</span>
+            <span class="badge badge-prototype">Prototype</span>
+          </div>
+          <p class="project-desc">Developing a security platform that detects malicious QR codes, phishing links, and unsafe websites through intelligent verification techniques.</p>
+          <div class="project-meta"><strong>Tools:</strong> Python, Flask, HTML, CSS, JavaScript, VirusTotal API, Google Safe Browsing API, PhishTank API, Render, Git, GitHub</div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">Project SD</span>
+            <span class="badge badge-prototype">Prototype</span>
+          </div>
+          <p class="project-desc">Designing a local-first AI assistant focused on workflow automation, contextual memory, intelligent productivity, and privacy.</p>
+          <div class="project-meta"><strong>Tools:</strong> Python, Electron, React, TypeScript, SQLite, Better SQLite3, Tailwind CSS, Zustand, React Router, Vite, Git, GitHub</div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">AI Doc</span>
+            <span class="badge badge-architecture">Architecture</span>
+          </div>
+          <p class="project-desc">Creating architecture documents, workflows, and technical documentation before development begins.</p>
+          <div class="project-meta"><strong>Tools:</strong> Markdown, Mermaid, Draw.io, Git</div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">Firewall</span>
+            <span class="badge badge-architecture">Architecture</span>
+          </div>
+          <p class="project-desc">Researching and designing the architecture for a cybersecurity-focused system.</p>
+          <div class="project-meta"><strong>Tools:</strong> System Architecture, Security Research, API Design, Git</div>
+        </div>
+
+        <!-- Project 8 -->
+        <div class="project-card" style="grid-column: span 2;">
+          <div class="project-header">
+            <span class="project-title">AIR (Artificial Photo Synthesis Kit)</span>
+            <span class="badge badge-research">Research</span>
+          </div>
+          <p class="project-desc">Exploring AI-assisted image synthesis concepts for environmental pollution awareness and educational applications.</p>
+          <div class="project-meta"><strong>Tools:</strong> AI Research, Image Processing Concepts, Computer Vision Concepts, Git</div>
+        </div>
+
+      </div>
+
+      <!-- Engineering Workflow Section -->
+      <div>
+        <div class="section-title">Engineering Workflow</div>
+        <div class="workflow-timeline">
+          <span class="workflow-step">Research</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Architecture</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Documentation</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Prototype</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Development</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Testing</span>
+          <span class="workflow-arrow">↓</span>
+          <span class="workflow-step">Continuous Improvement</span>
+        </div>
+      </div>
+
+      <!-- Bottom Layout Section split into Hobbies and Future Goal -->
+      <div class="p2-bottom-sections">
+        
+        <div>
+          <div class="section-title">Hobbies</div>
+          <ul class="bullet-list">
+            <li>Building Technical Projects</li>
+            <li>Watching and Making Films</li>
+            <li>Learning Emerging Technologies</li>
+            <li>Researching Software Architecture</li>
+            <li>Exploring Artificial Intelligence</li>
+            <li>Product Design</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="section-title">Future Goal</div>
+          <p style="text-align: justify; font-size: 11px; line-height: 1.5; color: #111111; font-weight: 500;">
+            To become a successful technology entrepreneur by building intelligent products that combine Artificial Intelligence, software engineering, embedded systems, and cloud technologies to solve meaningful real-world problems.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Open to Collaboration Section -->
+      <div style="margin-top: 20px;">
+        <div class="section-title">Open to Collaboration</div>
+        <p style="text-align: justify;">
+          This profile is not intended as a traditional job resume. It represents my engineering journey through practical projects and continuous learning. If any of these projects align with your interests, or if you would like to exchange ideas, provide guidance, contribute, or collaborate on future development, I would be happy to connect and learn together.
+        </p>
+      </div>
+
+      <!-- Page 2 Footer Line -->
+      <div class="p2-footer">
+        <div class="p2-footer-name">AVINASH THUTTA</div>
+        <div class="p2-footer-meta">
+          <span>avinashmani376@gmail.com</span>
+          <span>+91 9533318999</span>
+          <span>github.com/avinashmani376-code</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
